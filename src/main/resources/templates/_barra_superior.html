@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Barra superior: título de la pantalla y cierre de sesión (antes: WEB-INF/vistas/_barra_superior.jsp).
+    La pantalla que la incluye le pasa el título: ~{_barra_superior :: barra('Título')}
+-->
+<header class="topbar" th:fragment="barra(tituloPagina)">
+    <h2 th:text="${tituloPagina}">Título</h2>
+    <div class="topbar-acciones">
+        <span class="rol-chip" th:text="${session.usuario.rolesIdRol == 1 ? 'Administrador' : 'Mecánico'}">Administrador</span>
+        <a th:href="@{/logoutServlet}" class="logout-link"><i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+    </div>
+</header>
+</body>
+</html>

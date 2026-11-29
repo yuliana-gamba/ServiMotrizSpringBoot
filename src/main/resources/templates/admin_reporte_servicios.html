@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de servicios - ServiMotriz</title>
+    <th:block th:replace="~{_estilos :: estilos}"></th:block>
+</head>
+<body class="app">
+
+    <th:block th:replace="~{_menu_lateral :: menu('reporte')}"></th:block>
+
+    <main class="main-content">
+        <th:block th:replace="~{_barra_superior :: barra('Reporte de servicios')}"></th:block>
+
+        <div class="content-panel">
+
+            <div class="filtros-card">
+                <form th:action="@{/reporteServiciosServlet}" method="POST">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-2">
+                            <label class="form-label small">Desde</label>
+                            <input type="date" class="form-control form-control-sm" name="fechaInicio" th:value="${filtroFechaInicio}">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Hasta</label>
+                            <input type="date" class="form-control form-control-sm" name="fechaFin" th:value="${filtroFechaFin}">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Vehículo</label>
+                            <select class="form-select form-select-sm" name="vehiculoId">
+                                <option value="">Todos</option>
+                                <option th:each="v : ${vehiculos}" th:value="${v.idVehiculo}"
+                                        th:selected="${v.idVehiculo == filtroVehiculoId}" th:text="${v.placa}">Placa</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Tipo de servicio</label>
+                            <select class="form-select form-select-sm" name="tipoServicioId">
+                                <option value="">Todos</option>
+                                <option th:each="t : ${tiposServicio}" th:value="${t.idTipoDeServicio}"
+                                        th:selected="${t.idTipoDeServicio == filtroTipoServicioId}" th:text="${t.nombreServicioHacer}">Servicio</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Mecánico</label>
+                            <select class="form-select form-select-sm" name="mecanicoId">
+                                <option value="">Todos</option>
+                                <option th:each="m : ${mecanicos}" th:value="${m.idUsuario}"
+                                        th:selected="${m.idUsuario == filtroMecanicoId}" th:text="|${m.nombre} ${m.apellido}|">Mecánico</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-yellow btn-sm w-100"><i class="bi bi-search"></i> Consultar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <th:block th:if="${not #lists.isEmpty(resultados)}">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="resumen-total">
+                            <div class="text-muted small">SERVICIOS ENCONTRADOS</div>
+                            <div class="valor" th:text="${cantidadServicios}">0</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="resumen-total">
+                            <div class="text-muted small">TOTAL DE INGRESOS</div>
+                            <div class="valor" th:text="'$' + ${#numbers.formatDecimal(totalIngresos, 1, 'DEFAULT', 2, 'DEFAULT')}">$0</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="resumen-total">
+                            <div class="text-muted small mb-2">DESCARGAR ESTE REPORTE</div>
+                            <form th:action="@{/exportarReporteServlet}" method="POST" class="d-flex gap-2 justify-content-center">
+                                <input type="hidden" name="fechaInicio" th:value="${filtroFechaInicio}">
+                                <input type="hidden" name="fechaFin" th:value="${filtroFechaFin}">
+                                <input type="hidden" name="vehiculoId" th:value="${filtroVehiculoId}">
+                                <input type="hidden" name="tipoServicioId" th:value="${filtroTipoServicioId}">
+                                <input type="hidden" name="mecanicoId" th:value="${filtroMecanicoId}">
+                                <button type="submit" name="formato" value="pdf" class="btn btn-yellow btn-sm"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+                                <button type="submit" name="formato" value="xlsx" class="btn btn-outline-light btn-sm"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark-custom align-middle">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>N° Servicio</th>
+                                <th>Descripción</th>
+                                <th>Vehículo</th>
+                                <th>Medio de pago</th>
+                                <th>Mecánico</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="fila : ${resultados}">
+                                <td th:text="${#temporals.format(fila.fechaServicio, 'dd/MM/yyyy')}">01/01/2026</td>
+                                <td th:text="${fila.numeroServicio}">1</td>
+                                <td th:text="${fila.descripcion}">Descripción</td>
+                                <td th:text="|${fila.vehiculoPlaca} (${fila.vehiculoMarca})|">ABC123 (Marca)</td>
+                                <td th:text="${fila.medioPago}">Efectivo</td>
+                                <td th:text="${not #strings.isEmpty(fila.mecanicoNombre) ? fila.mecanicoNombre : '—'}">—</td>
+                                <td class="text-end" th:text="'$' + ${#numbers.formatDecimal(fila.total, 1, 'DEFAULT', 2, 'DEFAULT')}">$0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </th:block>
+
+            <p class="text-muted" th:if="${#lists.isEmpty(resultados)}">Ajusta los filtros y presiona "Consultar" para ver resultados.</p>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

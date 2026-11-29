@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de usuarios - ServiMotriz</title>
+    <th:block th:replace="~{_estilos :: estilos}"></th:block>
+</head>
+<body class="app">
+
+    <th:block th:replace="~{_menu_lateral :: menu('usuarios')}"></th:block>
+
+    <main class="main-content">
+        <th:block th:replace="~{_barra_superior :: barra('Gestión de usuarios')}"></th:block>
+
+        <div class="content-panel">
+
+            <!-- Los mensajes que empiezan con ERROR salen en rojo; los demás, en verde -->
+            <div class="alert py-2" th:if="${not #strings.isEmpty(mensaje)}"
+                 th:classappend="${mensaje.startsWith('ERROR') ? 'alert-danger' : 'alert-success'}"
+                 th:text="${mensaje}">Mensaje</div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <p class="text-muted mb-0" th:text="|${#lists.size(usuarios)} usuario(s) registrado(s)|">0 usuario(s) registrado(s)</p>
+                <button type="button" class="btn btn-yellow" data-bs-toggle="modal" data-bs-target="#modalCrear">
+                    <i class="bi bi-person-plus-fill"></i> Crear usuario
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Identificación</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${usuarios}">
+                            <td th:text="|${u.nombre} ${u.apellido}|">Nombre Apellido</td>
+                            <td th:text="${u.numeroIdentificacion}">123</td>
+                            <td th:text="${u.correo}">correo@servimotriz.com</td>
+                            <td th:text="${u.telefono}">300</td>
+                            <td th:text="${u.rolesIdRol == 1 ? 'Administrador' : 'Mecánico'}">Rol</td>
+                            <td>
+                                <span class="badge badge-activo" th:if="${u.estado}">Activo</span>
+                                <span class="badge badge-inactivo" th:unless="${u.estado}">Inactivo</span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-light" data-bs-toggle="modal"
+                                        th:data-bs-target="|#modalEditar${u.idUsuario}|">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </button>
+
+                                <form th:if="${u.estado}" th:action="@{/UsuariosServlet}" method="POST" class="d-inline">
+                                    <input type="hidden" name="accion" value="inactivar">
+                                    <input type="hidden" name="idUsuario" th:value="${u.idUsuario}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Inactivar">
+                                        <i class="bi bi-slash-circle"></i>
+                                    </button>
+                                </form>
+                                <form th:unless="${u.estado}" th:action="@{/UsuariosServlet}" method="POST" class="d-inline">
+                                    <input type="hidden" name="accion" value="activar">
+                                    <input type="hidden" name="idUsuario" th:value="${u.idUsuario}">
+                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Activar">
+                                        <i class="bi bi-check-circle"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de edición: uno por cada usuario -->
+    <div class="modal fade" th:each="u : ${usuarios}" th:id="|modalEditar${u.idUsuario}|" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form th:action="@{/UsuariosServlet}" method="POST">
+                    <input type="hidden" name="accion" value="editar">
+                    <input type="hidden" name="idUsuario" th:value="${u.idUsuario}">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Editar usuario</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label small">Nombre</label>
+                                <input type="text" class="form-control" name="nombre" th:value="${u.nombre}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Apellido</label>
+                                <input type="text" class="form-control" name="apellido" th:value="${u.apellido}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Número de identificación</label>
+                                <input type="text" class="form-control" name="numeroIdentificacion" th:value="${u.numeroIdentificacion}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Fecha de nacimiento</label>
+                                <input type="date" class="form-control" name="fechaNacimiento" th:value="${u.fechaNacimiento}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Teléfono</label>
+                                <input type="text" class="form-control" name="telefono" th:value="${u.telefono}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Correo</label>
+                                <input type="email" class="form-control" name="correo" th:value="${u.correo}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small">Dirección</label>
+                                <input type="text" class="form-control" name="direccion" th:value="${u.direccion}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Tipo de identificación</label>
+                                <select class="form-select" name="tiposIdentificacionesIdTipoIdentificacion" required>
+                                    <option th:each="t : ${tiposIdentificacion}" th:value="${t.idTipoIdentificacion}"
+                                            th:selected="${t.idTipoIdentificacion == u.tiposIdentificacionesIdTipoIdentificacion}"
+                                            th:text="${t.descripcionTipoIdentificacion}">Tipo</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Género</label>
+                                <select class="form-select" name="generosIdGenero" required>
+                                    <option th:each="g : ${generos}" th:value="${g.idGenero}"
+                                            th:selected="${g.idGenero == u.generosIdGenero}"
+                                            th:text="${g.descripcionGenero}">Género</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Rol</label>
+                                <select class="form-select" name="rolesIdRol" required>
+                                    <option th:each="r : ${roles}" th:value="${r.idRol}"
+                                            th:selected="${r.idRol == u.rolesIdRol}"
+                                            th:text="${r.descripcionRol}">Rol</option>
+                                </select>
+                            </div>
+                            <div class="col-6 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="autorizacionDatos" th:checked="${u.autorizacionDatos}">
+                                    <label class="form-check-label small">Autorización de datos</label>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="small text-muted mt-2 mb-0">
+                            La contraseña no se cambia aquí. El usuario puede usar "Olvidé mi contraseña" en el login.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-yellow btn-sm">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de creación -->
+    <div class="modal fade" id="modalCrear" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form th:action="@{/UsuariosServlet}" method="POST">
+                    <input type="hidden" name="accion" value="crear">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Crear usuario</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label small">Nombre</label>
+                                <input type="text" class="form-control" name="nombre" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Apellido</label>
+                                <input type="text" class="form-control" name="apellido" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Número de identificación</label>
+                                <input type="text" class="form-control" name="numeroIdentificacion" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Fecha de nacimiento</label>
+                                <input type="date" class="form-control" name="fechaNacimiento" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Teléfono</label>
+                                <input type="text" class="form-control" name="telefono" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Correo</label>
+                                <input type="email" class="form-control" name="correo" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small">Dirección</label>
+                                <input type="text" class="form-control" name="direccion" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Contraseña inicial</label>
+                                <input type="password" class="form-control" name="clave" minlength="6" required>
+                                <div class="form-text">El usuario podrá cambiarla luego con "Olvidé mi contraseña".</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Tipo de identificación</label>
+                                <select class="form-select" name="tiposIdentificacionesIdTipoIdentificacion" required>
+                                    <option th:each="t : ${tiposIdentificacion}" th:value="${t.idTipoIdentificacion}"
+                                            th:text="${t.descripcionTipoIdentificacion}">Tipo</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Género</label>
+                                <select class="form-select" name="generosIdGenero" required>
+                                    <option th:each="g : ${generos}" th:value="${g.idGenero}"
+                                            th:text="${g.descripcionGenero}">Género</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Rol</label>
+                                <select class="form-select" name="rolesIdRol" required>
+                                    <option th:each="r : ${roles}" th:value="${r.idRol}"
+                                            th:text="${r.descripcionRol}">Rol</option>
+                                </select>
+                            </div>
+                            <div class="col-6 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="autorizacionDatos" checked>
+                                    <label class="form-check-label small">Autorización de datos</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-yellow btn-sm">Crear usuario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

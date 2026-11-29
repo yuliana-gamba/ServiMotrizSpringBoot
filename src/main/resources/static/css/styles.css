@@ -1,0 +1,573 @@
+/* ==========================================================================
+   ServiMotriz - Sistema de diseño
+   Negro y amarillo señal, pensado para un taller: superficies de asfalto
+   y grafito, el amarillo solo donde hay acción, foco o dato clave.
+
+   ÍNDICE
+   1. Tokens (colores, tipografía, espacios)
+   2. Base
+   3. Estructura de la app (menú lateral, barra superior, contenido)
+   4. Componentes (tarjetas, paneles, tablas, formularios, botones,
+      alertas, insignias, modales, pestañas)
+   5. Vistas específicas (inicio, servicios, reporte, roles)
+   6. Login
+   7. Adaptación a pantallas pequeñas
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+:root {
+    /* Superficies */
+    --negro:        #0b0b0c;   /* fondo de la página */
+    --grafito:      #131315;   /* menú lateral */
+    --panel:        #1b1b1e;   /* tarjetas y paneles */
+    --panel-alto:   #242428;   /* hover y campos */
+    --linea:        #2e2e33;   /* bordes y divisores */
+
+    /* Texto */
+    --texto:        #f4f4f2;
+    --texto-suave:  #a3a3a9;
+
+    /* Marca */
+    --amarillo:        #f5b800;
+    --amarillo-hover:  #ffc933;
+    --amarillo-tenue:  rgba(245, 184, 0, .12);
+    --sobre-amarillo:  #111111;
+
+    /* Estados */
+    --ok:      #4fcb7a;
+    --peligro: #ff6f61;
+
+    /* Tipografía */
+    --f-titulo: 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+    --f-texto:  'Barlow', 'Segoe UI', Tahoma, Arial, sans-serif;
+
+    /* Forma */
+    --radio-panel: 12px;
+    --radio-campo: 8px;
+    --ancho-menu:  264px;
+
+    /* Alias de nombres anteriores (compatibilidad) */
+    --bg-body: var(--negro);
+    --bg-sidebar: var(--grafito);
+    --bg-card: var(--panel);
+    --text-main: var(--texto);
+    --text-muted: var(--texto-suave);
+    --accent-yellow: var(--amarillo);
+    --border-color: var(--linea);
+    --hover-bg: var(--panel-alto);
+
+    /* Variables de Bootstrap ajustadas al tema oscuro */
+    --bs-body-bg: var(--negro);
+    --bs-body-color: var(--texto);
+    --bs-secondary-color: var(--texto-suave);
+    --bs-border-color: var(--linea);
+    --bs-emphasis-color: var(--texto);
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    background-color: var(--negro);
+    color: var(--texto);
+    font-family: var(--f-texto);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--f-titulo);
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--texto);
+}
+
+a { color: var(--amarillo); text-decoration: none; }
+a:hover { color: var(--amarillo-hover); text-decoration: underline; }
+
+.text-muted, .form-text, .small.text-muted { color: var(--texto-suave) !important; }
+
+:focus-visible {
+    outline: 2px solid var(--amarillo);
+    outline-offset: 2px;
+}
+
+/* 3. ESTRUCTURA DE LA APP ---------------------------------------------------- */
+body.app { display: flex; min-height: 100vh; }
+
+/* Menú lateral */
+.sidebar {
+    width: var(--ancho-menu);
+    flex-shrink: 0;
+    background-color: var(--grafito);
+    border-right: 1px solid var(--linea);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Marca: la franja de precaución es el único adorno del sistema */
+.brand {
+    font-family: var(--f-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    line-height: 1;
+    padding: 26px 24px 22px;
+    position: relative;
+    color: var(--texto);
+}
+.brand span { color: var(--amarillo); }
+.brand::after {
+    content: "";
+    position: absolute;
+    left: 24px; right: 24px; bottom: 0;
+    height: 6px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(-45deg,
+        var(--amarillo) 0 8px, var(--negro) 8px 16px);
+}
+
+.nav-menu { flex: 1; padding: 22px 12px 12px; }
+
+.nav-grupo {
+    color: var(--texto-suave);
+    font-size: .8rem;
+    font-weight: 600;
+    padding: 18px 14px 6px;
+}
+.nav-grupo:first-child { padding-top: 0; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 2px;
+    border-radius: var(--radio-campo);
+    color: var(--texto);
+    font-size: .98rem;
+    font-weight: 500;
+    position: relative;
+    transition: background-color .15s, color .15s;
+}
+.nav-item i { font-size: 1.1rem; width: 20px; text-align: center; color: var(--texto-suave); }
+.nav-item:hover { background-color: var(--panel-alto); color: var(--texto); text-decoration: none; }
+.nav-item:hover i { color: var(--texto); }
+.nav-item.active {
+    background-color: var(--amarillo-tenue);
+    color: var(--amarillo);
+    font-weight: 600;
+}
+.nav-item.active i { color: var(--amarillo); }
+.nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: -12px; top: 8px; bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--amarillo);
+}
+
+/* Tarjeta de sesión al pie del menú */
+.session-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--linea);
+    font-size: .9rem;
+    color: var(--texto-suave);
+}
+.session-info .avatar {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--amarillo);
+    color: var(--sobre-amarillo);
+    font-family: var(--f-titulo);
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+.session-info strong { display: block; color: var(--texto); font-weight: 600; line-height: 1.2; }
+
+/* Zona principal */
+.main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+    height: 72px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--linea);
+    background-color: var(--negro);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.topbar h2 { margin: 0; font-size: 1.9rem; font-weight: 600; }
+.topbar-acciones { display: flex; align-items: center; gap: 14px; }
+.rol-chip {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--amarillo);
+    background: var(--amarillo-tenue);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+.logout-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--texto) !important;
+    font-size: .92rem; font-weight: 500;
+    padding: 7px 14px;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-campo);
+    transition: border-color .15s, color .15s;
+}
+.logout-link:hover { border-color: var(--peligro); color: var(--peligro) !important; text-decoration: none; }
+
+.content-panel, .dashboard-container {
+    padding: 28px 32px 48px;
+    width: 100%;
+    max-width: 1360px;
+}
+
+/* 4. COMPONENTES ------------------------------------------------------------- */
+
+/* Paneles */
+.panel-card, .filtros-card {
+    background-color: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-panel);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+}
+.panel-card h5 {
+    font-size: 1.35rem;
+    margin: 0 0 16px;
+}
+
+/* Tablas */
+.table-dark-custom {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--texto);
+    --bs-table-border-color: var(--linea);
+    --bs-table-hover-bg: rgba(245, 184, 0, .05);
+    --bs-table-hover-color: var(--texto);
+    color: var(--texto);
+    margin-bottom: 0;
+}
+.table-dark-custom th {
+    color: var(--texto-suave);
+    font-size: .88rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--linea);
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+.table-dark-custom td {
+    border-color: var(--linea);
+    padding: 12px;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+.table-dark-custom tbody tr:hover td { background-color: rgba(245, 184, 0, .05); }
+.table-dark-custom tbody tr:last-child td { border-bottom: 0; }
+
+/* Formularios */
+.form-label { color: var(--texto-suave); font-weight: 500; margin-bottom: 6px; }
+.form-label.small { font-size: .88rem; }
+
+.form-control, .form-select {
+    background-color: var(--negro);
+    color: var(--texto);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-campo);
+}
+.form-control::placeholder { color: #6e6e75; }
+.form-control:focus, .form-select:focus {
+    background-color: var(--negro);
+    color: var(--texto);
+    border-color: var(--amarillo);
+    box-shadow: 0 0 0 3px rgba(245, 184, 0, .22);
+}
+.form-control:disabled, .form-select:disabled { background-color: var(--panel-alto); color: var(--texto-suave); }
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a3a3a9' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+.form-select option { background-color: var(--panel); color: var(--texto); }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.8); }
+.form-check-input { background-color: var(--negro); border-color: #55555c; }
+.form-check-input:checked { background-color: var(--amarillo); border-color: var(--amarillo); }
+.form-check-input:focus { box-shadow: 0 0 0 3px rgba(245, 184, 0, .22); border-color: var(--amarillo); }
+
+/* Botones */
+.btn { border-radius: var(--radio-campo); font-weight: 600; }
+.btn-yellow {
+    background-color: var(--amarillo);
+    border: 1px solid var(--amarillo);
+    color: var(--sobre-amarillo);
+}
+.btn-yellow:hover, .btn-yellow:focus {
+    background-color: var(--amarillo-hover);
+    border-color: var(--amarillo-hover);
+    color: var(--sobre-amarillo);
+}
+.btn-outline-warning { --bs-btn-color: var(--amarillo); --bs-btn-border-color: #5c4a10;
+    --bs-btn-hover-bg: var(--amarillo); --bs-btn-hover-border-color: var(--amarillo); --bs-btn-hover-color: var(--sobre-amarillo);
+    --bs-btn-active-bg: var(--amarillo); --bs-btn-active-border-color: var(--amarillo); --bs-btn-active-color: var(--sobre-amarillo); }
+.btn-outline-danger { --bs-btn-color: var(--peligro); --bs-btn-border-color: #5e2f2b;
+    --bs-btn-hover-bg: var(--peligro); --bs-btn-hover-border-color: var(--peligro); --bs-btn-hover-color: #1a0a08;
+    --bs-btn-active-bg: var(--peligro); --bs-btn-active-border-color: var(--peligro); --bs-btn-active-color: #1a0a08; }
+.btn-outline-success { --bs-btn-color: var(--ok); --bs-btn-border-color: #24523a;
+    --bs-btn-hover-bg: var(--ok); --bs-btn-hover-border-color: var(--ok); --bs-btn-hover-color: #07140d;
+    --bs-btn-active-bg: var(--ok); --bs-btn-active-border-color: var(--ok); --bs-btn-active-color: #07140d; }
+.btn-outline-light { --bs-btn-color: var(--texto); --bs-btn-border-color: #4a4a50;
+    --bs-btn-hover-bg: var(--panel-alto); --bs-btn-hover-border-color: #66666d; --bs-btn-hover-color: var(--texto);
+    --bs-btn-active-bg: var(--panel-alto); --bs-btn-active-border-color: #66666d; --bs-btn-active-color: var(--texto); }
+.btn-secondary { --bs-btn-bg: var(--panel-alto); --bs-btn-border-color: var(--linea); --bs-btn-color: var(--texto);
+    --bs-btn-hover-bg: #2e2e33; --bs-btn-hover-border-color: #3a3a40; --bs-btn-hover-color: var(--texto);
+    --bs-btn-active-bg: #2e2e33; --bs-btn-active-color: var(--texto); }
+
+/* Alertas */
+.alert { border-radius: var(--radio-campo); border-width: 1px; }
+.alert-success { background-color: rgba(79, 203, 122, .1); border-color: rgba(79, 203, 122, .4); color: #9be7b6; }
+.alert-danger  { background-color: rgba(255, 111, 97, .1); border-color: rgba(255, 111, 97, .4); color: #ffb0a8; }
+
+/* Insignias de estado */
+.badge { font-family: var(--f-texto); font-weight: 600; font-size: .82rem; padding: 5px 12px; border-radius: 999px; }
+.badge-activo   { background-color: rgba(79, 203, 122, .14); color: var(--ok); }
+.badge-inactivo { background-color: rgba(163, 163, 169, .14); color: var(--texto-suave); }
+
+/* Ventanas modales */
+.modal-content {
+    background-color: var(--panel);
+    color: var(--texto);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-panel);
+}
+.modal-header, .modal-footer { border-color: var(--linea); }
+.modal-title { font-family: var(--f-titulo); font-size: 1.5rem; }
+
+/* Pestañas de catálogos */
+.tabs-cat { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--linea); margin-bottom: 22px !important; }
+.tabs-cat a {
+    padding: 10px 18px;
+    color: var(--texto-suave);
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+}
+.tabs-cat a:hover { color: var(--texto); text-decoration: none; }
+.tabs-cat a.active { color: var(--amarillo); font-weight: 600; border-bottom-color: var(--amarillo); }
+
+/* 5. VISTAS ESPECÍFICAS -------------------------------------------------------- */
+
+/* Inicio */
+.welcome-banner {
+    background-color: var(--panel);
+    border: 1px solid var(--linea);
+    border-left: 6px solid var(--amarillo);
+    border-radius: var(--radio-panel);
+    padding: 26px 30px;
+    margin-bottom: 28px;
+    font-family: var(--f-titulo);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+.welcome-banner span { color: var(--amarillo); }
+.welcome-banner small {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--f-texto);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+a.card {
+    display: block;
+    background-color: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-panel);
+    padding: 22px 24px;
+    text-align: left;
+    color: var(--texto);
+    transition: border-color .15s, background-color .15s;
+}
+a.card:hover { border-color: var(--amarillo); background-color: var(--panel-alto); text-decoration: none; color: var(--texto); }
+a.card .card-icon {
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    background: var(--amarillo-tenue);
+    color: var(--amarillo);
+    font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+}
+a.card h3 { font-size: 1.45rem; margin: 0 0 6px; color: var(--texto); }
+a.card p { font-size: .95rem; color: var(--texto-suave); margin: 0; line-height: 1.45; }
+
+/* Registro de servicios */
+.servicio-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--linea);
+}
+.servicio-item:last-child { border-bottom: 0; }
+.servicio-item .nombre { flex: 1; }
+.servicio-item input[type=number] { width: 84px; }
+.total-box {
+    text-align: right;
+    font-family: var(--f-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amarillo);
+}
+
+/* Reporte */
+.resumen-total {
+    background-color: var(--panel);
+    border: 1px solid var(--linea);
+    border-left: 6px solid var(--amarillo);
+    border-radius: var(--radio-panel);
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    text-align: left;
+    color: var(--texto-suave);
+}
+.resumen-total .valor {
+    display: block;
+    font-family: var(--f-titulo);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--amarillo);
+}
+
+/* Roles y permisos */
+.si { color: var(--ok); font-weight: 700; }
+.no { color: var(--peligro); font-weight: 700; }
+.parcial { color: var(--amarillo); font-weight: 600; }
+
+/* 6. LOGIN ---------------------------------------------------------------------- */
+body.login-page {
+    background-color: var(--negro);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.login-card {
+    width: 100%;
+    max-width: 920px;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--linea);
+    background: var(--panel);
+    display: flex;
+    flex-wrap: wrap;
+}
+.login-banner {
+    flex: 1 1 340px;
+    background-color: var(--amarillo);
+    color: var(--sobre-amarillo);
+    padding: 48px 44px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+.login-banner .login-marca {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.login-banner .marca {
+    font-family: var(--f-titulo);
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    margin: 0 0 14px;
+    color: var(--sobre-amarillo);
+}
+.login-banner p { font-size: 1.05rem; max-width: 30ch; margin: 0 auto; }
+.login-banner .franja {
+    height: 28px;
+    margin: 56px -44px 0;
+    background: repeating-linear-gradient(-45deg,
+        var(--sobre-amarillo) 0 14px, var(--amarillo) 14px 28px);
+}
+.login-form {
+    flex: 1 1 380px;
+    padding: 48px 44px;
+    background: var(--panel);
+}
+.login-form h3 { font-size: 2.2rem; margin: 0 0 6px; }
+.login-form .sub { color: var(--texto-suave); margin-bottom: 26px; }
+.login-form .input-group-text {
+    background-color: var(--negro);
+    border: 1px solid var(--linea);
+    color: var(--texto-suave);
+}
+.login-form .input-group .form-control { border-left: 0; }
+.login-form .input-group:focus-within { box-shadow: 0 0 0 3px rgba(245, 184, 0, .22); border-radius: var(--radio-campo); }
+.login-form .input-group:focus-within .input-group-text,
+.login-form .input-group:focus-within .form-control { border-color: var(--amarillo); box-shadow: none; }
+.toggle-password { color: var(--amarillo) !important; font-weight: 600; font-size: .9rem; cursor: pointer; user-select: none; }
+.btn-ingresar {
+    width: 100%;
+    background-color: var(--amarillo);
+    border: 1px solid var(--amarillo);
+    color: var(--sobre-amarillo);
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 11px;
+}
+.btn-ingresar:hover { background-color: var(--amarillo-hover); border-color: var(--amarillo-hover); color: var(--sobre-amarillo); }
+
+/* 7. PANTALLAS PEQUEÑAS ----------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    body.app { flex-direction: column; }
+    .sidebar {
+        width: 100%; height: auto; position: static;
+        border-right: 0; border-bottom: 1px solid var(--linea);
+    }
+    .brand { padding: 18px 20px 16px; font-size: 1.7rem; }
+    .brand::after { left: 20px; right: 20px; }
+    .nav-menu { display: flex; overflow-x: auto; gap: 4px; padding: 12px; }
+    .nav-grupo { display: none; }
+    .nav-item { white-space: nowrap; margin: 0; }
+    .nav-item.active::before { display: none; }
+    .session-info { display: none; }
+    .topbar { position: static; padding: 0 20px; height: 64px; }
+    .topbar h2 { font-size: 1.5rem; }
+    .rol-chip { display: none; }
+    .content-panel, .dashboard-container { padding: 20px 16px 40px; }
+    .welcome-banner { font-size: 1.8rem; padding: 20px; }
+}
+@media (max-width: 575.98px) {
+    .login-banner, .login-form { padding: 32px 24px; }
+    .login-banner .franja { margin: 32px -24px 0; }
+    .login-banner .marca { font-size: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

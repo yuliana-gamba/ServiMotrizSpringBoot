@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Mecánico - ServiMotriz</title>
+    <th:block th:replace="~{_estilos :: estilos}"></th:block>
+</head>
+<body class="app">
+
+    <th:block th:replace="~{_menu_lateral :: menu('inicio')}"></th:block>
+
+    <main class="main-content">
+        <th:block th:replace="~{_barra_superior :: barra('Panel de mecánico')}"></th:block>
+
+        <div class="dashboard-container">
+            <div class="welcome-banner">
+                Bienvenido, <span th:text="${session.usuario.nombre}">Nombre</span><small>Registra servicios y consulta los vehículos del taller.</small>
+            </div>
+
+            <div class="grid-cards">
+                <a th:href="@{/VehiculosServlet}" class="card">
+                    <div class="card-icon"><i class="bi bi-car-front"></i></div>
+                    <h3>Vehículos</h3>
+                    <p>Registrar y consultar los vehículos.</p>
+                </a>
+
+                <a th:href="@{/ServicioServlet}" class="card">
+                    <div class="card-icon"><i class="bi bi-wrench-adjustable"></i></div>
+                    <h3>Servicios realizados</h3>
+                    <p>Registrar los servicios que hiciste y consultar los tuyos.</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

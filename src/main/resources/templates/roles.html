@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles y permisos - ServiMotriz</title>
+    <th:block th:replace="~{_estilos :: estilos}"></th:block>
+</head>
+<body class="app">
+
+    <th:block th:replace="~{_menu_lateral :: menu('roles')}"></th:block>
+
+    <main class="main-content">
+        <th:block th:replace="~{_barra_superior :: barra('Roles y permisos')}"></th:block>
+
+        <div class="content-panel">
+
+            <div class="panel-card">
+                <h5 class="mb-3">Roles del sistema</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark-custom align-middle" style="max-width:520px;">
+                        <thead><tr><th>Rol</th><th class="text-end">Usuarios con este rol</th></tr></thead>
+                        <tbody>
+                            <tr th:each="r : ${roles}">
+                                <td th:text="${r.descripcionRol}">Rol</td>
+                                <td class="text-end" th:text="${usuariosPorRol[r.idRol] ?: 0}">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h5 class="mb-3">¿Qué puede hacer cada rol?</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark-custom align-middle">
+                        <thead>
+                            <tr><th>Función</th><th class="text-center">Administrador</th><th class="text-center">Mecánico</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Crear, editar, activar e inactivar usuarios</td><td class="text-center si">Sí</td><td class="text-center no">No</td></tr>
+                            <tr><td>Ver, registrar y editar vehículos</td><td class="text-center si">Sí</td><td class="text-center si">Sí</td></tr>
+                            <tr><td>Eliminar vehículos</td><td class="text-center si">Sí</td><td class="text-center no">No</td></tr>
+                            <tr><td>Administrar catálogos (tipos de servicio y precios, marcas, medios de pago)</td><td class="text-center si">Sí</td><td class="text-center no">No</td></tr>
+                            <tr><td>Registrar servicios realizados</td><td class="text-center si">Sí</td><td class="text-center si">Sí</td></tr>
+                            <tr><td>Consultar servicios registrados</td><td class="text-center si">Todos</td><td class="text-center parcial">Solo los suyos</td></tr>
+                            <tr><td>Reporte de servicios y total de ingresos</td><td class="text-center si">Sí</td><td class="text-center no">No</td></tr>
+                            <tr><td>Exportar el reporte a PDF y Excel</td><td class="text-center si">Sí</td><td class="text-center no">No</td></tr>
+                            <tr><td>Consultar roles y permisos</td><td class="text-center si">Sí</td><td class="text-center no">No</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="small text-muted">
+                    Los permisos se controlan por rol en un único filtro de seguridad: sin iniciar sesión no se entra a ninguna pantalla,
+                    y un Mecánico que intente abrir una pantalla de Administrador es devuelto al inicio de sesión.
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

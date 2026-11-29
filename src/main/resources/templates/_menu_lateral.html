@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Menú lateral único para todo el sistema (antes: WEB-INF/vistas/_menu_lateral.jsp).
+    La pantalla que lo incluye le pasa la opción activa: ~{_menu_lateral :: menu('usuarios')}
+    Valores: inicio, vehiculos, servicios, reporte, usuarios, catalogos, roles.
+    Para agregar una opción nueva, se agrega una línea aquí y aparece en todas las pantallas.
+-->
+<aside class="sidebar" th:fragment="menu(menuActivo)" th:with="esAdmin=${session.usuario.rolesIdRol == 1}">
+    <div class="brand">Servi<span>Motriz</span></div>
+    <nav class="nav-menu">
+        <th:block th:if="${esAdmin}">
+            <a th:href="@{/Admin/admin_dashboard}" class="nav-item" th:classappend="${menuActivo == 'inicio' ? 'active' : ''}"><i class="bi bi-grid-1x2"></i>Inicio</a>
+
+            <div class="nav-grupo">Operación del taller</div>
+            <a th:href="@{/VehiculosServlet}" class="nav-item" th:classappend="${menuActivo == 'vehiculos' ? 'active' : ''}"><i class="bi bi-car-front"></i>Vehículos</a>
+            <a th:href="@{/ServicioServlet}" class="nav-item" th:classappend="${menuActivo == 'servicios' ? 'active' : ''}"><i class="bi bi-wrench-adjustable"></i>Servicios</a>
+            <a th:href="@{/reporteServiciosServlet}" class="nav-item" th:classappend="${menuActivo == 'reporte' ? 'active' : ''}"><i class="bi bi-bar-chart-line"></i>Reporte de servicios</a>
+
+            <div class="nav-grupo">Administración</div>
+            <a th:href="@{/UsuariosServlet}" class="nav-item" th:classappend="${menuActivo == 'usuarios' ? 'active' : ''}"><i class="bi bi-people"></i>Usuarios</a>
+            <a th:href="@{/CatalogosServlet}" class="nav-item" th:classappend="${menuActivo == 'catalogos' ? 'active' : ''}"><i class="bi bi-tags"></i>Catálogos</a>
+            <a th:href="@{/RolesServlet}" class="nav-item" th:classappend="${menuActivo == 'roles' ? 'active' : ''}"><i class="bi bi-shield-check"></i>Roles y permisos</a>
+        </th:block>
+        <th:block th:unless="${esAdmin}">
+            <a th:href="@{/Mecanico/mecanico_dashboard}" class="nav-item" th:classappend="${menuActivo == 'inicio' ? 'active' : ''}"><i class="bi bi-grid-1x2"></i>Inicio</a>
+
+            <div class="nav-grupo">Operación del taller</div>
+            <a th:href="@{/VehiculosServlet}" class="nav-item" th:classappend="${menuActivo == 'vehiculos' ? 'active' : ''}"><i class="bi bi-car-front"></i>Vehículos</a>
+            <a th:href="@{/ServicioServlet}" class="nav-item" th:classappend="${menuActivo == 'servicios' ? 'active' : ''}"><i class="bi bi-wrench-adjustable"></i>Servicios realizados</a>
+        </th:block>
+    </nav>
+    <div class="session-info">
+        <div class="avatar" th:text="${#strings.toUpperCase(#strings.substring(session.usuario.nombre, 0, 1))}">A</div>
+        <div>
+            <strong th:text="|${session.usuario.nombre} ${session.usuario.apellido}|">Nombre Apellido</strong>
+            <th:block th:text="${esAdmin ? 'Administrador' : 'Mecánico'}">Administrador</th:block>
+        </div>
+    </div>
+</aside>
+</body>
+</html>
