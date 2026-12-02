@@ -17,14 +17,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Registro y consulta de servicios realizados (antes: ServicioServlet).
- * Lo pueden usar el Administrador y el Mecánico (el interceptor exige sesión).
- * - El Mecánico solo ve los servicios que él registró.
- * - El Administrador ve todos.
- * Registrar es siempre por POST. El mecánico responsable es el usuario en sesión
- * (no se elige en el formulario, para que nadie suplante a otro).
- */
+
 @Controller
 public class ServicioController {
 
@@ -33,7 +26,7 @@ public class ServicioController {
     private final MediosPagosService mediosPagosService;
     private final ServiciosRealizadosCabezasService cabezasService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public ServicioController(VehiculosService vehiculosService, TiposDeServiciosService tiposDeServiciosService,
             MediosPagosService mediosPagosService, ServiciosRealizadosCabezasService cabezasService) {
         this.vehiculosService = vehiculosService;

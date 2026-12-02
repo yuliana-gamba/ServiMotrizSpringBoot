@@ -8,14 +8,11 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Acceso a la tabla roles_has_permisos (antes: RolesHasPermisosDAO).
- * Su llave primaria es compuesta: roles_id_rol + permisos_id_permiso.
- */
+
 @Repository
 public interface RolesHasPermisosRepository extends JpaRepository<RolesHasPermisos, RolesHasPermisos.Llave> {
 
-    /** UPDATE de la llave completa, igual que ActualizarRolHasPermiso del DAO. */
+
     @Modifying
     @Transactional
     @Query(value = "UPDATE roles_has_permisos SET roles_id_rol = :nuevoRol, permisos_id_permiso = :nuevoPermiso "

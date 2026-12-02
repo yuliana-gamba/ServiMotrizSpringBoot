@@ -8,9 +8,7 @@ import jakarta.persistence.IdClass;
 import java.io.Serializable;
 import java.util.Objects;
 
-/**
- * Entidad de la tabla "roles_has_permisos" (en NetBeans era la clase Modelo.RolesHasPermisos).
- */
+
 @Entity
 @Table(name = "roles_has_permisos")
 @IdClass(RolesHasPermisos.Llave.class)
@@ -24,7 +22,7 @@ public class RolesHasPermisos {
     @Column(name = "permisos_id_permiso")
     private Integer permisosIdPermiso;
 
-    /** Constructor vacío: lo necesita JPA para crear los objetos al leer de la base de datos. */
+
     public RolesHasPermisos() {
     }
 
@@ -44,7 +42,7 @@ public class RolesHasPermisos {
         this.permisosIdPermiso = permisosIdPermiso;
     }
 
-    /** Llave compuesta de la tabla (roles_id_rol + permisos_id_permiso). */
+
     public static class Llave implements Serializable {
 
         private Integer rolesIdRol;

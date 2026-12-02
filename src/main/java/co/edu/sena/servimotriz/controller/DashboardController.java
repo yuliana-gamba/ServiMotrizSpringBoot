@@ -4,10 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
-/**
- * Pantallas de inicio (antes: admin_dashboardServlet, Admin/admin_dashboard.jsp y
- * Mecanico/mecanico_dashboard.jsp). La validación de sesión y rol la hace AutenticacionInterceptor.
- */
+
 @Controller
 public class DashboardController {
 

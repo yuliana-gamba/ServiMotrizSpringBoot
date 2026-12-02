@@ -15,10 +15,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Lógica de la tabla servicios_realizados_cabezas (antes: ServiciosRealizadosCabezasDAO):
- * CRUD básico, reporte de servicios y registro completo (cabecera + detalles).
- */
+
 @Service
 public class ServiciosRealizadosCabezasService {
 
@@ -58,7 +55,7 @@ public class ServiciosRealizadosCabezasService {
         }
     }
 
-    /** Igual que el UPDATE del DAO: no modifica la columna usuarios_id_usuario (el mecánico). */
+
     public boolean actualizarServicioRealizadoCabeza(ServiciosRealizadosCabezas miServicioCabeza) {
         try {
             ServiciosRealizadosCabezas existente =
@@ -92,11 +89,7 @@ public class ServiciosRealizadosCabezasService {
         }
     }
 
-    /**
-     * Genera el reporte de servicios realizados, con filtros opcionales
-     * (pasa null en los que no quieras aplicar). Trae ya el nombre de la
-     * marca, la placa, el medio de pago y el mecánico (si se registró).
-     */
+
     public List<ReporteServicioFila> generarReporte(LocalDate fechaInicio, LocalDate fechaFin,
             Integer vehiculoId, Integer tipoServicioId, Integer mecanicoId) {
         try {
@@ -107,17 +100,7 @@ public class ServiciosRealizadosCabezasService {
         }
     }
 
-    /**
-     * Registra un servicio completo (cabecera + detalles) en UNA sola transacción:
-     * o se guarda todo o no se guarda nada.
-     *
-     * Los precios NO vienen del formulario: se leen de tipos_de_servicios en el servidor,
-     * y el total se calcula sumando valor x cantidad.
-     * El número de servicio es consecutivo (último + 1).
-     *
-     * @param items lista de pares {idTipoServicio, cantidad}
-     * @return id de la cabecera creada, o -1 si algo falló
-     */
+
     public int registrarServicioCompleto(LocalDate fecha, String descripcion, String numeroRefPago,
             int vehiculoId, int medioPagoId, int mecanicoId, List<int[]> items) {
 

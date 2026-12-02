@@ -10,11 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Consulta del reporte de servicios realizados (la que hacía generarReporte en
- * ServiciosRealizadosCabezasDAO), con filtros opcionales: los que lleguen null no se aplican.
- * Es la misma consulta SQL de tu proyecto de NetBeans.
- */
+
 @Repository
 public class ReporteServiciosRepository {
 
@@ -92,7 +88,7 @@ public class ReporteServiciosRepository {
         return filas;
     }
 
-    /** Convierte la fecha que devuelve MySQL (según el driver puede venir como java.sql.Date) a LocalDate. */
+
     private LocalDate aLocalDate(Object valor) {
         if (valor == null) {
             return null;

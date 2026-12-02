@@ -19,15 +19,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Consulta y reporte de servicios realizados (antes: reporteServiciosServlet).
- * Exclusivo del Administrador (protegido por el interceptor). Permite filtrar por rango
- * de fechas, vehículo, tipo de servicio y mecánico responsable, y muestra el total de
- * ingresos de los resultados filtrados.
- *
- * La consulta (que no modifica datos) se solicita por POST, como pediste para todas
- * las operaciones del sistema.
- */
+
 @Controller
 public class ReporteServiciosController {
 
@@ -36,7 +28,7 @@ public class ReporteServiciosController {
     private final UsuarioService usuarioService;
     private final VehiculosService vehiculosService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public ReporteServiciosController(ServiciosRealizadosCabezasService cabezasService,
             TiposDeServiciosService tiposDeServiciosService, UsuarioService usuarioService,
             VehiculosService vehiculosService) {
@@ -48,8 +40,7 @@ public class ReporteServiciosController {
 
     @GetMapping("/reporteServiciosServlet")
     public String mostrarFiltros(Model model) {
-        // Primera entrada a la pantalla: se muestran los filtros vacíos,
-        // sin resultados todavía.
+
         cargarListasParaFiltros(model);
         return "admin_reporte_servicios";
     }
@@ -75,8 +66,7 @@ public class ReporteServiciosController {
         model.addAttribute("totalIngresos", totalIngresos);
         model.addAttribute("cantidadServicios", resultados.size());
 
-        // Se devuelven los filtros que el usuario escogió, para dejarlos
-        // marcados en el formulario después de consultar.
+
         model.addAttribute("filtroFechaInicio", request.getParameter("fechaInicio"));
         model.addAttribute("filtroFechaFin", request.getParameter("fechaFin"));
         model.addAttribute("filtroVehiculoId", vehiculoId);

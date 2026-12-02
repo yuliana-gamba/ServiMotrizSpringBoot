@@ -7,9 +7,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
-/**
- * Entidad de la tabla "medios_pagos" (en NetBeans era la clase Modelo.MediosPagos).
- */
+
 @Entity
 @Table(name = "medios_pagos")
 public class MediosPagos {
@@ -22,7 +20,7 @@ public class MediosPagos {
     @Column(name = "descripcion_medio_pago")
     private String descripcionMedioPago;
 
-    /** Constructor vacío: lo necesita JPA para crear los objetos al leer de la base de datos. */
+
     public MediosPagos() {
     }
 

@@ -9,32 +9,30 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
-/**
- * Inicio y cierre de sesión (antes: index.html + login.jsp + loginServlet + logoutServlet).
- */
+
 @Controller
 public class LoginController {
 
     private final UsuarioService usuarioService;
 
-    // Inyección por constructor: Spring entrega aquí el servicio ya creado.
+
     public LoginController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;
     }
 
-    /** index.html: redirigía a login.jsp. */
+
     @GetMapping("/")
     public String inicio() {
         return "redirect:/login";
     }
 
-    /** Pantalla de inicio de sesión (templates/login.html). */
+
     @GetMapping("/login")
     public String mostrarLogin() {
         return "login";
     }
 
-    /** loginServlet: en NetBeans respondía igual a GET y a POST. */
+
     @GetMapping("/loginServlet")
     public String loginGet(HttpServletRequest request) {
         return procesarLogin(request);
@@ -78,7 +76,7 @@ public class LoginController {
         }
     }
 
-    /** logoutServlet: cierra la sesión y vuelve al login (GET y POST, como en NetBeans). */
+
     @GetMapping("/logoutServlet")
     public String logoutGet(HttpServletRequest request) {
         return cerrarSesion(request);

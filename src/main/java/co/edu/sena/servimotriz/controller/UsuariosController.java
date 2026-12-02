@@ -14,13 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-/**
- * Gestión de usuarios (antes: UsuariosServlet): exclusiva del Administrador (el interceptor
- * ya bloquea esta ruta para cualquiera que no tenga rol Admin). Aquí es donde el Admin crea
- * las cuentas y les da acceso al sistema, y donde puede activar/inactivar cuentas existentes.
- *
- * Todas las operaciones que modifican datos usan POST. Listar (que no modifica nada) usa GET.
- */
+
 @Controller
 public class UsuariosController {
 
@@ -29,7 +23,7 @@ public class UsuariosController {
     private final GenerosService generosService;
     private final TiposIdentificacionesService tiposIdentificacionesService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public UsuariosController(UsuarioService usuarioService, RolesService rolesService,
             GenerosService generosService, TiposIdentificacionesService tiposIdentificacionesService) {
         this.usuarioService = usuarioService;
@@ -70,7 +64,7 @@ public class UsuariosController {
         try {
             Usuario u = leerUsuarioDelFormulario(request, new Usuario());
 
-            // La contraseña inicial la define el Admin al crear la cuenta.
+
             String claveInicial = request.getParameter("clave");
             if (claveInicial == null || claveInicial.length() < 6) {
                 return mostrarListado(model,
@@ -78,8 +72,7 @@ public class UsuariosController {
             }
             u.setClave(claveInicial);
 
-            // La fecha de vencimiento de la clave se calcula automáticamente
-            // (1 año desde la creación de la cuenta), no la digita el Admin.
+
             u.setFechaVencimientoClave(LocalDate.now().plusYears(1));
 
             boolean ok = usuarioService.insertarUsuario(u);
@@ -101,8 +94,7 @@ public class UsuariosController {
 
             Usuario u = leerUsuarioDelFormulario(request, existente);
             u.setIdUsuario(idUsuario);
-            // actualizarUsuario no toca la clave (eso es responsabilidad de
-            // "Recuperar contraseña" o de un futuro reseteo por el Admin).
+
 
             boolean ok = usuarioService.actualizarUsuario(u);
             return mostrarListado(model,
@@ -112,10 +104,7 @@ public class UsuariosController {
         }
     }
 
-    /**
-     * Lee los campos comunes a crear/editar desde el formulario y los
-     * vuelca sobre el objeto Usuario recibido (nuevo o existente).
-     */
+
     private Usuario leerUsuarioDelFormulario(HttpServletRequest request, Usuario u) {
         u.setNumeroIdentificacion(request.getParameter("numeroIdentificacion"));
         u.setNombre(request.getParameter("nombre"));

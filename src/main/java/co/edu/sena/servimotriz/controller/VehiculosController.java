@@ -13,19 +13,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import java.time.LocalDate;
 
-/**
- * Gestión de vehículos (antes: VehiculosServlet).
- * - Administrador y Mecánico: ver, registrar y editar.
- * - Solo el Administrador: eliminar (y solo si el vehículo no tiene servicios).
- * Todo lo que modifica datos va por POST.
- */
+
 @Controller
 public class VehiculosController {
 
     private final VehiculosService vehiculosService;
     private final MarcasService marcasService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public VehiculosController(VehiculosService vehiculosService, MarcasService marcasService) {
         this.vehiculosService = vehiculosService;
         this.marcasService = marcasService;

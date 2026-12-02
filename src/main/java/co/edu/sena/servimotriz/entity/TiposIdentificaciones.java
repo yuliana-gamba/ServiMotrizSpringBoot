@@ -7,9 +7,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
-/**
- * Entidad de la tabla "tipos_identificaciones" (en NetBeans era la clase Modelo.TiposIdentificaciones).
- */
+
 @Entity
 @Table(name = "tipos_identificaciones")
 public class TiposIdentificaciones {

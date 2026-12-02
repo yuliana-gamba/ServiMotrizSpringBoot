@@ -2,10 +2,7 @@ package co.edu.sena.servimotriz.dto;
 
 import java.time.LocalDate;
 
-/**
- * Una fila del reporte de servicios realizados (antes: Modelo.ReporteServicioFila).
- * Trae los datos ya "traducidos" (placa, marca, medio de pago, mecánico) en vez de solo los IDs.
- */
+
 public class ReporteServicioFila {
 
     private int idServicioRealizadoCabeza;

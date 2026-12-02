@@ -8,9 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import java.time.LocalDate;
 
-/**
- * Entidad de la tabla "vehiculos" (en NetBeans era la clase Modelo.Vehiculos).
- */
+
 @Entity
 @Table(name = "vehiculos")
 public class Vehiculos {
@@ -38,7 +36,7 @@ public class Vehiculos {
     @Column(name = "usuarios_id_usuario")
     private Integer usuariosIdUsuario;
 
-    /** Constructor vacío: lo necesita JPA para crear los objetos al leer de la base de datos. */
+
     public Vehiculos() {
     }
 

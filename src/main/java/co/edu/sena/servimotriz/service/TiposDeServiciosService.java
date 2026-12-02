@@ -6,17 +6,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Lógica de la tabla tipos_de_servicios (antes: TiposDeServiciosDAO).
- * Cada método devuelve lo mismo que devolvía el DAO: el objeto (o null) en las consultas y
- * true/false en insertar, actualizar y eliminar.
- */
+
 @Service
 public class TiposDeServiciosService {
 
     private final TiposDeServiciosRepository repository;
 
-    // Inyección por constructor: Spring entrega aquí el repositorio ya creado.
+
     public TiposDeServiciosService(TiposDeServiciosRepository repository) {
         this.repository = repository;
     }
@@ -64,7 +60,7 @@ public class TiposDeServiciosService {
         }
     }
 
-    /** Lista todos los registros, para desplegables en formularios. */
+
     public List<TiposDeServicios> listarTiposDeServicios() {
         return repository.findAllByOrderByNombreServicioHacerAsc();
     }

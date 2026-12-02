@@ -7,9 +7,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
-/**
- * Entidad de la tabla "servicios_realizados_detalles" (en NetBeans era la clase Modelo.ServiciosRealizadosDetalles).
- */
+
 @Entity
 @Table(name = "servicios_realizados_detalles")
 public class ServiciosRealizadosDetalles {

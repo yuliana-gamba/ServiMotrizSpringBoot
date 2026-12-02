@@ -4,16 +4,13 @@ import co.edu.sena.servimotriz.entity.RolesHasPermisos;
 import co.edu.sena.servimotriz.repository.RolesHasPermisosRepository;
 import org.springframework.stereotype.Service;
 
-/**
- * Lógica de la tabla roles_has_permisos (antes: RolesHasPermisosDAO).
- * Su llave primaria es compuesta: roles_id_rol + permisos_id_permiso.
- */
+
 @Service
 public class RolesHasPermisosService {
 
     private final RolesHasPermisosRepository repository;
 
-    // Inyección por constructor: Spring entrega aquí el repositorio ya creado.
+
     public RolesHasPermisosService(RolesHasPermisosRepository repository) {
         this.repository = repository;
     }
@@ -24,7 +21,7 @@ public class RolesHasPermisosService {
 
     public boolean insertarRolHasPermiso(RolesHasPermisos miRelacion) {
         try {
-            // Si la relación ya existe, MySQL rechazaba el INSERT (llave duplicada): se mantiene igual.
+
             if (repository.existsById(new RolesHasPermisos.Llave(
                     miRelacion.getRolesIdRol(), miRelacion.getPermisosIdPermiso()))) {
                 System.out.println("Error al Insertar Rol-Permiso: la relación ya existe");

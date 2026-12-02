@@ -16,15 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Catálogos del sistema (antes: CatalogosServlet), solo Administrador (lo exige el interceptor):
- *   tipo=servicios -> Tipos de servicio (nombre + precio)
- *   tipo=marcas    -> Marcas
- *   tipo=pagos     -> Medios de pago
- * Consultar es por GET; crear, editar y eliminar son por POST.
- * Cambiar el precio de un tipo de servicio NO modifica servicios ya registrados
- * (cada servicio guarda su propio subtotal).
- */
+
 @Controller
 public class CatalogosController {
 
@@ -32,7 +24,7 @@ public class CatalogosController {
     private final MarcasService marcasService;
     private final MediosPagosService mediosPagosService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public CatalogosController(TiposDeServiciosService tiposDeServiciosService, MarcasService marcasService,
             MediosPagosService mediosPagosService) {
         this.tiposDeServiciosService = tiposDeServiciosService;

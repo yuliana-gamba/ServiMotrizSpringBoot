@@ -6,9 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Acceso a la tabla roles (antes: RolesDAO).
- */
+
 @Repository
 public interface RolesRepository extends JpaRepository<Roles, Integer> {
 

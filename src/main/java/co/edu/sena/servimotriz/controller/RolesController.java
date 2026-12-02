@@ -10,17 +10,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Consulta de roles y permisos (antes: RolesServlet). Solo lectura y solo Administrador.
- * Muestra los roles que existen en la base de datos y cuántos usuarios tiene cada uno.
- */
+
 @Controller
 public class RolesController {
 
     private final RolesService rolesService;
     private final UsuarioService usuarioService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public RolesController(RolesService rolesService, UsuarioService usuarioService) {
         this.rolesService = rolesService;
         this.usuarioService = usuarioService;

@@ -8,9 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import java.time.LocalDate;
 
-/**
- * Entidad de la tabla "servicios_realizados_cabezas" (en NetBeans era la clase Modelo.ServiciosRealizadosCabezas).
- */
+
 @Entity
 @Table(name = "servicios_realizados_cabezas")
 public class ServiciosRealizadosCabezas {
@@ -44,7 +42,7 @@ public class ServiciosRealizadosCabezas {
     @Column(name = "usuarios_id_usuario")
     private Integer usuariosIdUsuario;
 
-    /** Constructor vacío: lo necesita JPA para crear los objetos al leer de la base de datos. */
+
     public ServiciosRealizadosCabezas() {
     }
 

@@ -8,9 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import java.time.LocalDate;
 
-/**
- * Entidad de la tabla "usuarios" (en NetBeans era la clase Modelo.Usuario).
- */
+
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -59,12 +57,11 @@ public class Usuario {
     @Column(name = "roles_id_rol")
     private Integer rolesIdRol;
 
-    // insertable = false: igual que el INSERT de tu UsuarioDAO, que no enviaba "estado"
-    // y dejaba que MySQL pusiera el valor por defecto.
+
     @Column(name = "estado", insertable = false)
     private Boolean estado;
 
-    /** Constructor vacío: lo necesita JPA para crear los objetos al leer de la base de datos. */
+
     public Usuario() {
     }
 

@@ -24,11 +24,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-/**
- * Descarga el reporte de servicios en PDF o Excel (antes: exportarReporteServlet), con los
- * MISMOS filtros de la pantalla del reporte. Solo Administrador (lo exige el interceptor).
- * Va por POST, igual que la consulta del reporte.
- */
+
 @Controller
 public class ExportarReporteController {
 
@@ -37,7 +33,7 @@ public class ExportarReporteController {
     private final UsuarioService usuarioService;
     private final VehiculosService vehiculosService;
 
-    // Inyección por constructor: Spring entrega aquí los servicios ya creados.
+
     public ExportarReporteController(ServiciosRealizadosCabezasService cabezasService,
             TiposDeServiciosService tiposDeServiciosService, UsuarioService usuarioService,
             VehiculosService vehiculosService) {
@@ -52,7 +48,7 @@ public class ExportarReporteController {
         return "redirect:/reporteServiciosServlet";
     }
 
-    /** No devuelve una vista: escribe el archivo (PDF o Excel) directamente en la respuesta. */
+
     @PostMapping("/exportarReporteServlet")
     public void exportar(HttpServletRequest request, HttpServletResponse response) throws IOException {
 
@@ -70,7 +66,7 @@ public class ExportarReporteController {
             total += f.getTotal();
         }
 
-        // Descripción legible de los filtros, para que quede escrita en el archivo
+
         List<String> partes = new ArrayList<>();
         DateTimeFormatter bonito = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         if (fechaInicio != null) {

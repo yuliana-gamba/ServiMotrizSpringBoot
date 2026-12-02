@@ -6,38 +6,33 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Lógica de la tabla usuarios (antes: UsuarioDAO).
- * La clave se guarda y se compara tal cual (texto plano), igual que en tu proyecto de NetBeans.
- */
+
 @Service
 public class UsuarioService {
 
     private final UsuarioRepository repository;
 
-    // Inyección por constructor: Spring entrega aquí el repositorio ya creado.
+
     public UsuarioService(UsuarioRepository repository) {
         this.repository = repository;
     }
 
-    /**
-     * Busca un usuario por su correo, sin validar la clave. Devuelve null si no existe.
-     */
+
     public Usuario consultarUsuario(String correo) {
         return repository.findByCorreo(correo).orElse(null);
     }
 
-    /** Lista todos los usuarios registrados (ordenados por nombre y apellido). */
+
     public List<Usuario> listarUsuarios() {
         return repository.findAllByOrderByNombreAscApellidoAsc();
     }
 
-    /** Busca un usuario por su id, para precargar el formulario de edición. Devuelve null si no existe. */
+
     public Usuario consultarUsuarioPorId(int idUsuario) {
         return repository.findById(idUsuario).orElse(null);
     }
 
-    /** INSERT de un usuario nuevo. No envía "estado": MySQL pone el valor por defecto. */
+
     public boolean insertarUsuario(Usuario miUsuario) {
         try {
             miUsuario.setIdUsuario(null); // el id lo genera MySQL (AUTO_INCREMENT)
@@ -50,10 +45,7 @@ public class UsuarioService {
         }
     }
 
-    /**
-     * Actualiza los datos de perfil de un usuario. NO toca la contraseña (para eso está actualizarClave),
-     * ni la fecha de vencimiento de la clave, ni el estado: igual que el UPDATE del UsuarioDAO.
-     */
+
     public boolean actualizarUsuario(Usuario miUsuario) {
         try {
             Usuario existente = repository.findById(miUsuario.getIdUsuario()).orElse(null);
@@ -79,10 +71,7 @@ public class UsuarioService {
         }
     }
 
-    /**
-     * Cambia la contraseña de un usuario (identificado por correo). La recibe y la guarda tal cual,
-     * igual que en el login. La usan "Recuperar contraseña" o un posible reseteo del Administrador.
-     */
+
     public boolean actualizarClave(String correo, String nuevaClave) {
         try {
             Usuario existente = repository.findByCorreo(correo).orElse(null);
@@ -98,10 +87,7 @@ public class UsuarioService {
         }
     }
 
-    /**
-     * Verifica que exista un usuario activo con ese correo Y ese número de identificación.
-     * Se usa para confirmar identidad antes de dejar recuperar la contraseña.
-     */
+
     public boolean verificarIdentidadParaRecuperacion(String correo, String numeroIdentificacion) {
         try {
             return repository.existsByCorreoAndNumeroIdentificacionAndEstadoTrue(correo, numeroIdentificacion);
@@ -119,7 +105,7 @@ public class UsuarioService {
         return cambiarEstado(id, true, "Error al activar usuario: ");
     }
 
-    /** UPDATE usuarios SET estado = ? WHERE id_usuario = ?  (true solo si el usuario existe). */
+
     private boolean cambiarEstado(int id, boolean estado, String mensajeError) {
         try {
             Usuario existente = repository.findById(id).orElse(null);
@@ -146,10 +132,7 @@ public class UsuarioService {
         }
     }
 
-    /**
-     * Valida el login (clave en texto plano, sin hash): true solo si el correo existe,
-     * la cuenta está activa y la clave coincide.
-     */
+
     public boolean validarUsuario(String correo, String clave) {
         if (correo == null || clave == null) {
             return false;

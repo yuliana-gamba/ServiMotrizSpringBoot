@@ -1,9 +1,6 @@
 package co.edu.sena.servimotriz.dto;
 
-/**
- * Fila genérica de un catálogo (marca, tipo de servicio o medio de pago), solo para mostrar en pantalla
- * (antes: Modelo.ItemCatalogo). "valor" solo se usa en "Tipos de servicio".
- */
+
 public class ItemCatalogo {
 
     private int id;

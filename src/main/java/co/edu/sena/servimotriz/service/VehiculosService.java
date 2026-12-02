@@ -7,15 +7,13 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Lógica de la tabla vehiculos (antes: VehiculosDAO).
- */
+
 @Service
 public class VehiculosService {
 
     private final VehiculosRepository repository;
 
-    // Inyección por constructor: Spring entrega aquí el repositorio ya creado.
+
     public VehiculosService(VehiculosRepository repository) {
         this.repository = repository;
     }
@@ -67,17 +65,17 @@ public class VehiculosService {
         }
     }
 
-    /** Lista todos los vehículos (ordenados por placa), para el desplegable del reporte y de servicios. */
+
     public List<Vehiculos> listarVehiculos() {
         return repository.findAllByOrderByPlacaAsc();
     }
 
-    /** Lista los vehículos con el nombre de su marca, para la pantalla de Vehículos. */
+
     public List<VehiculoConMarca> listarVehiculosConMarca() {
         return repository.listarConMarca();
     }
 
-    /** true si ya hay OTRO vehículo con esa placa (excluirId = el que se está editando, o 0 al crear). */
+
     public boolean existePlaca(String placa, int excluirId) {
         try {
             return repository.existsByPlacaAndIdVehiculoNot(placa, excluirId);

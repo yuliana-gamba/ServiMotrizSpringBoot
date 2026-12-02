@@ -2,10 +2,7 @@ package co.edu.sena.servimotriz.dto;
 
 import java.time.LocalDate;
 
-/**
- * Vehículo con el nombre de su marca (viene del JOIN con marcas). En NetBeans era Modelo.Vehiculos
- * con el campo extra descripcionMarca, "solo para mostrar en pantalla".
- */
+
 public class VehiculoConMarca {
 
     private Integer idVehiculo;

@@ -6,9 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Acceso a la tabla marcas (antes: MarcasDAO).
- */
+
 @Repository
 public interface MarcasRepository extends JpaRepository<Marcas, Integer> {
 

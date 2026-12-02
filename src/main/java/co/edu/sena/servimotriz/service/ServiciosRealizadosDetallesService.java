@@ -4,15 +4,13 @@ import co.edu.sena.servimotriz.entity.ServiciosRealizadosDetalles;
 import co.edu.sena.servimotriz.repository.ServiciosRealizadosDetallesRepository;
 import org.springframework.stereotype.Service;
 
-/**
- * Lógica de la tabla servicios_realizados_detalles (antes: ServiciosRealizadosDetallesDAO).
- */
+
 @Service
 public class ServiciosRealizadosDetallesService {
 
     private final ServiciosRealizadosDetallesRepository repository;
 
-    // Inyección por constructor: Spring entrega aquí el repositorio ya creado.
+
     public ServiciosRealizadosDetallesService(ServiciosRealizadosDetallesRepository repository) {
         this.repository = repository;
     }
